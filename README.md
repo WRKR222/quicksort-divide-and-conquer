@@ -1,6 +1,7 @@
 # Quicksort: Divide and Conquer
 
 **Unit:** ICS 2301 Design and Analysis of Algorithms
+
 **Input:** `A = [10, 15, 20, 30, 40]`, pivot = first element (10)
 
 ## 1. Divide and Conquer strategy
