@@ -1,0 +1,69 @@
+ALGORITHM: QUICKSORT (Divide and Conquer)
+Input : A[0..n-1] = [10, 15, 20, 30, 40], n = 5
+Pivot : first element of each sub-array (10 on the first call)
+Output: A sorted in ascending order
+
+------------------------------------------------------------
+1. MAIN
+------------------------------------------------------------
+BEGIN
+    A <- [10, 15, 20, 30, 40]
+    n <- 5
+    QUICKSORT(A, 0, n - 1)
+    PRINT A
+END
+
+------------------------------------------------------------
+2. QUICKSORT(A, low, high)
+------------------------------------------------------------
+BEGIN
+    IF low < high THEN
+        p <- PARTITION(A, low, high)      // DIVIDE
+        QUICKSORT(A, low, p - 1)          // CONQUER left part
+        QUICKSORT(A, p + 1, high)         // CONQUER right part
+    ENDIF
+    // COMBINE: nothing to do, the array is sorted in place
+END
+
+------------------------------------------------------------
+3. PARTITION(A, low, high)
+------------------------------------------------------------
+BEGIN
+    pivot <- A[low]
+    i <- low
+    FOR j <- low + 1 TO high DO
+        IF A[j] < pivot THEN              // 1 comparison per element
+            i <- i + 1
+            SWAP(A[i], A[j])
+        ENDIF
+    ENDFOR
+    SWAP(A[low], A[i])                    // pivot to its final place
+    RETURN i
+END
+
+------------------------------------------------------------
+4. TRACE ON [10, 15, 20, 30, 40]
+------------------------------------------------------------
+Call                          Pivot  Comparisons  Left   Right
+QUICKSORT(A,0,4) [10..40]      10        4         []    [15,20,30,40]
+QUICKSORT(A,1,4) [15..40]      15        3         []    [20,30,40]
+QUICKSORT(A,2,4) [20..40]      20        2         []    [30,40]
+QUICKSORT(A,3,4) [30,40]       30        1         []    [40]
+QUICKSORT(A,4,4) [40]          base case, low = high, stop
+
+Total comparisons = 4 + 3 + 2 + 1 = 10 = n(n-1)/2
+Swaps that move an element = 0 (the array is already sorted)
+Result: [10, 15, 20, 30, 40]
+
+------------------------------------------------------------
+5. COMPLEXITY
+------------------------------------------------------------
+Time (this input, WORST case):
+    T(n) = T(n-1) + (n-1),  T(1) = 0
+         = (n-1) + (n-2) + ... + 1 = n(n-1)/2  =>  O(n^2)
+Time (best case):    T(n) = 2T(n/2) + (n-1)    =>  O(n log n)
+Time (average case):                               O(n log n)
+
+Space (this input):  recursion depth n = 5 calls  =>  O(n)
+Space (best/average): depth about log n           =>  O(log n)
+(Sorting is in place; extra space is only the recursion stack.)

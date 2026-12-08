@@ -14,6 +14,8 @@
 
 ## 2. Algorithm (pseudocode)
 
+Full annotated version, with trace and complexity: [`quicksort_pseudocode.txt`](quicksort_pseudocode.txt)
+
 ```
 QUICKSORT(A, low, high)
     if low < high
@@ -68,7 +70,7 @@ T(n) = T(n−1) + (n−1),  T(1) = 0
      = n(n−1)/2
      = O(n²)
 ```
-For n = 5: 5·4/2 = 10 comparisons, which matches the program's count.
+For n = 5: 5·4/2 = 10 comparisons, which matches the trace.
 
 **Best case** (pivot always splits the array in half):
 `T(n) = 2T(n/2) + (n−1)`, which gives **O(n log n)** by the Master Theorem (a = 2, b = 2, f(n) = Θ(n)).
@@ -88,16 +90,7 @@ Quicksort sorts in place, so the extra space comes only from the recursion stack
 * **This input (worst case):** recursion depth = n (levels 0–4, so 5 stack frames). Space is **O(n)**.
 * **Best/average case:** depth is about log n. Space is **O(log n)**.
 
-## 6. Run it
-
-```bash
-gcc -Wall -o qs quicksort_divide_and_conquer.c
-./qs
-```
-
-The program prints the recursion trace, comparison count (10), swap count (0) and maximum recursion depth (4).
-
-## 7. Conclusion
+## 6. Conclusion
 
 When the first element is the pivot, already-sorted input like `[10, 15, 20, 30, 40]` is
 Quicksort's **worst case: O(n²) time and O(n) space**. Choosing a random pivot or the
